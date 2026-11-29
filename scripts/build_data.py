@@ -232,6 +232,16 @@ def main():
         "bySymbol": by_symbol, "trades": trades,
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
+    if OUT.exists():
+        try:
+            old = json.loads(OUT.read_text())
+        except ValueError:
+            old = None
+        strip = lambda d: {k: v for k, v in d.items() if k != "generatedAt"}
+        # 갱신 시각만 다르면 파일을 건드리지 않는다 (불필요한 배포·커밋 방지)
+        if old and strip(old) == json.loads(json.dumps(strip(data))):
+            print("변경 없음")
+            return
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1))
     print(f"{OUT} 저장: 총자산 {total:,.0f}원, 실제 {last['a']:,} / 무거래 {last['n']:,} ({last['d']})")
 
