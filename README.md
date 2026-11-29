@@ -26,3 +26,10 @@
 - 무거래 곡선: 연초 보유 주식을 그대로 들고 있었을 때의 평가액.
 - 달러는 전 기간 현재 환율로 고정 환산합니다.
 - 미국 주문 중 한국시간 07시 이전 체결분은 전날 세션으로 처리합니다.
+
+## 자동 갱신
+
+macOS LaunchAgent `com.zihado.stock-dashboard`가 매시 5분에 `update.sh`를 실행합니다. 데이터가 바뀌지 않았으면 배포와 커밋을 건너뜁니다.
+
+- 로그: `~/Library/Logs/stock-dashboard.log`
+- 중지: `launchctl bootout gui/$(id -u)/com.zihado.stock-dashboard`
