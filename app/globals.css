@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-brand: #3182f6;
+  --color-alt: #e8590c;
+  --color-soft: #f2f7ff;
+  --color-ink: #191f28;
+  --color-sub: #6b7684;
+  --color-line: #e5e8eb;
+  --color-hair: #f2f4f6;
+  --color-face: #f9fafb;
+  --color-loss: #d9480f;
+  --color-gain: #3182f6;
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system,
+    BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR",
+    sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: #191f28;
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.tbl th,
+.tbl td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #f2f4f6;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.tbl tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.tbl th {
+  color: #6b7684;
+  font-weight: 500;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.tbl .n {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.chart-svg text {
+  font-family: inherit;
+  fill: #6b7684;
+  font-size: 12px;
+}
+
+.chart-svg text.ink {
+  fill: #191f28;
+  font-weight: 600;
+}
