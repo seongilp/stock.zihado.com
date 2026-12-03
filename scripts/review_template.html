@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>2026 토스 계좌 정리</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light;--brand:#3182F6;--alt:#E8590C;--soft:#F2F7FF;--ink:#191F28;--sub:#6B7684;--line:#E5E8EB;--hair:#F2F4F6;--face:#F9FAFB;--loss:#D9480F;--gain:#3182F6}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+header.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--hair)}
+header.top div{max-width:1040px;margin:0 auto;padding:14px 20px;font-weight:600;display:flex;gap:10px;align-items:center}
+header.top i{width:22px;height:22px;border-radius:7px;background:var(--brand);display:inline-block}
+header.top span{color:var(--sub);font-weight:400;font-size:13px;margin-left:auto}
+.hero{background:linear-gradient(to bottom,var(--soft),#fff)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.hero .wrap{padding-top:36px;padding-bottom:8px}
+h1{font-size:28px;letter-spacing:-.02em;margin:0 0 8px}
+h1 b{color:var(--brand)}
+.lead{color:var(--sub);margin:0;max-width:720px}
+h2{font-size:19px;letter-spacing:-.01em;margin:44px 0 6px}
+.h2sub{color:var(--sub);font-size:14px;margin:0 0 14px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
+.tile{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff}
+.tile small{color:var(--sub);font-size:13px;display:block}
+.tile strong{font-size:24px;letter-spacing:-.02em;display:block;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.tile em{font-style:normal;font-size:13px;color:var(--sub)}
+.card{border:1px solid var(--line);border-radius:16px;padding:18px;background:#fff}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;margin-bottom:6px}
+.legend span::before{content:"";display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle;background:var(--c)}
+.chartbox{position:relative;overflow-x:auto}
+svg{display:block;width:100%;min-width:680px;height:auto}
+svg text{font-family:inherit;fill:var(--sub);font-size:12px}
+svg text.ink{fill:var(--ink);font-weight:600}
+#tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;box-shadow:0 4px 16px rgba(25,31,40,.1);display:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+#tip b{display:block;margin-bottom:4px}
+#tip i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+#tip div{display:flex;justify-content:space-between;gap:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--hair);text-align:left;vertical-align:middle}
+th{color:var(--sub);font-weight:500;font-size:13px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.sum td{font-weight:700;border-top:1px solid var(--line);border-bottom:0}
+td .d{color:var(--sub);font-size:13px;display:block}
+.bar{height:10px;border-radius:0 4px 4px 0;background:var(--loss);min-width:2px}
+.bar.g{background:var(--gain)}
+td.b{width:26%}
+.tscroll{overflow-x:auto}
+ul.pts{margin:0;padding-left:18px}
+ul.pts li{margin:8px 0}
+.note{color:var(--sub);font-size:13px}
+footer{margin-top:56px;border-top:1px solid var(--hair);background:var(--face);color:var(--sub);font-size:12px}
+footer .wrap{padding-top:18px;padding-bottom:28px}
+@media(max-width:760px){.tiles{grid-template-columns:repeat(2,1fr)}h1{font-size:23px}td.b{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div><i></i>2026 토스 계좌 정리<span id="asof"></span></div></header>
+<section class="hero"><div class="wrap">
+<h1 id="h1"></h1>
+<p class="lead" id="lead"></p>
+<div class="tiles" id="tiles"></div>
+</div></section>
+
+<main class="wrap">
+<h2>실제 계좌 vs 아무 거래도 안 했다면</h2>
+<p class="h2sub" id="chartsub"></p>
+<div class="card">
+<div class="legend"><span style="--c:var(--brand)">실제 (매매 반영)</span><span style="--c:var(--alt)">아무 거래도 안 했다면 (연초 보유 그대로)</span></div>
+<div class="chartbox"><svg id="chart" viewBox="0 0 960 430" role="img" aria-label="2026년 실제 계좌와 무거래 가정의 일별 평가액 선 그래프"></svg><div id="tip"></div></div>
+</div>
+
+<h2>월말 기준 표</h2>
+<div class="card tscroll"><table id="mt"><thead><tr><th>월말</th><th class="n">실제</th><th class="n">무거래</th><th class="n">차이</th></tr></thead><tbody></tbody></table></div>
+
+<h2 id="bdh"></h2>
+<p class="h2sub">올해 체결 전부를 연초 종가 기준 시가평가로 다시 계산한 종목별 손익입니다.</p>
+<div class="card tscroll"><table id="bd"><thead><tr><th>항목</th><th class="n">손익</th><th></th></tr></thead><tbody></tbody></table>
+<p class="note" id="bdnote"></p></div>
+
+<h2>핵심</h2>
+<div class="card"><ul class="pts" id="pts"></ul></div>
+
+<h2>현재 계좌와 세금</h2>
+<div class="card"><ul class="pts" id="now"></ul></div>
+</main>
+<footer><div class="wrap" id="foot"></div></footer>
+<script>
+const D=/*DATA*/null/*END*/;
+// 올해 이미 지나간 사실(바뀌지 않는 값)
+const PLTR_START=177.75, AUG_SELL=172.17, FX_JUNE=1540;
+
+const DATA=D.series, YS=D.yearStats, S=D.summary;
+const fmt=v=>(v/1e8).toFixed(2)+'억';
+const won=v=>{const a=Math.round(Math.abs(v)/1e4),e=Math.floor(a/1e4),m=a%1e4;return (e?e+'억'+(m?' '+m.toLocaleString('ko-KR')+'만원':'원'):m.toLocaleString('ko-KR')+'만원')};
+const sw=v=>(v<0?'-':'+')+won(v);
+const man=v=>(v<0?'-':'+')+Math.round(Math.abs(v)/1e4).toLocaleString('ko-KR')+'만';
+const pct=v=>(v<0?'-':'+')+Math.abs(v*100).toFixed(1)+'%';
+const md=d=>+d.slice(5,7)+'월 '+(+d.slice(8))+'일';
+const sd=d=>+d.slice(5,7)+'/'+(+d.slice(8));
+const usd=v=>'$'+Math.round(v).toLocaleString('en-US');
+const $=id=>document.getElementById(id);
+const pltr=D.holdings.find(h=>h.symbol==='PLTR');
+const last=DATA[DATA.length-1];
+
+$('asof').textContent=D.asOf+' 기준';
+$('h1').innerHTML='올해 <b>'+sw(YS.actualPnl)+'</b>, 매매가 만든 차이는 '+sw(YS.gap);
+$('lead').textContent='연초 보유 주식을 한 주도 건드리지 않았다면 올해 손익은 '+sw(YS.noTradePnl)+'이었습니다.'+(pltr?' 팔란티어는 올해 '+pct(pltr.price/PLTR_START-1)+'이고,':'')+' 차이는 6월의 PLTR 저점 매도와 레버리지 베팅에서 나왔습니다.';
+$('tiles').innerHTML=[
+ ['연초 주식 평가액',fmt(YS.start),'2025-12-31 종가'],
+ ['실제 (매매 반영)',fmt(YS.actual),sw(YS.actualPnl)+' · '+pct(YS.actualPnl/YS.start)],
+ ['아무 거래도 안 했다면',fmt(YS.noTrade),sw(YS.noTradePnl)+' · '+pct(YS.noTradePnl/YS.start)],
+ ['매매가 만든 차이',man(YS.gap),'실제 − 무거래']
+].map(t=>'<div class="tile"><small>'+t[0]+'</small><strong>'+t[1]+'</strong><em>'+t[2]+'</em></div>').join('');
+$('chartsub').textContent='연초 보유 주식 평가액에 그날까지의 누적 손익을 더한 값입니다. 입출금은 뺐고, 달러는 전 기간 현재 환율 '+D.fx.toLocaleString('ko-KR')+'원으로 환산했습니다.';
+
+// ── 선 그래프
+const NS='http://www.w3.org/2000/svg';
+const svg=$('chart');
+const W=960,H=430,L=52,R=150,T=28,B=34;
+const all=DATA.flatMap(p=>[p.a,p.n]);
+const y0=Math.floor(Math.min(...all)/0.5e8)*0.5e8,y1=Math.ceil(Math.max(...all)/0.5e8)*0.5e8;
+const X=i=>L+(W-L-R)*i/(DATA.length-1);
+const Y=v=>T+(H-T-B)*(1-(v-y0)/(y1-y0));
+const el=(n,a,t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;svg.appendChild(e);return e};
+for(let v=y0;v<=y1+1;v+=0.5e8){el('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:'#F2F4F6'});el('text',{x:L-8,y:Y(v)+4,'text-anchor':'end'},(v/1e8).toFixed(1)+'억')}
+let pm='';DATA.forEach((p,i)=>{const m=p.d.slice(0,7);if(m!==pm&&p.d>=D.year+''){pm=m;el('line',{x1:X(i),x2:X(i),y1:H-B,y2:H-B+5,stroke:'#E5E8EB'});el('text',{x:X(i)+3,y:H-B+19},+m.slice(5)+'월')}});
+const path=k=>DATA.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(p[k]).toFixed(1)).join('');
+el('path',{d:path('n'),fill:'none',stroke:'#E8590C','stroke-width':2,'stroke-linejoin':'round'});
+el('path',{d:path('a'),fill:'none',stroke:'#3182F6','stroke-width':2,'stroke-linejoin':'round'});
+const xe=X(DATA.length-1);
+// 끝 라벨이 겹치지 않게 최소 34px 띄운다
+let ya=Y(last.a),yn=Y(last.n);if(Math.abs(ya-yn)<34){const mid=(ya+yn)/2,up=yn<=ya;yn=mid+(up?-17:17);ya=mid+(up?17:-17)}
+[['n','#E8590C','거래 안 했다면',yn],['a','#3182F6','실제',ya]].forEach(([k,c,t,ly])=>{el('circle',{cx:xe,cy:Y(last[k]),r:4,fill:c,stroke:'#fff','stroke-width':2});el('text',{x:xe+10,y:ly-2,class:'ink'},t);el('text',{x:xe+10,y:ly+14},fmt(last[k]))});
+const idx=d=>DATA.findIndex(p=>p.d>=d);
+const ann=(d,k,c,lines,dy,anchor)=>{const i=idx(d);if(i<0)return;const x=X(i),y=Y(DATA[i][k]);el('circle',{cx:x,cy:y,r:4.5,fill:c,stroke:'#fff','stroke-width':2});el('line',{x1:x,x2:x,y1:y+(dy>0?7:-7),y2:y+dy+(dy>0?-12:6),stroke:'#B0B8C1'});lines.forEach((t,j)=>el('text',{x,y:y+dy+j*15,'text-anchor':anchor||'middle',class:j?'':'ink'},t))};
+const MG=YS.maxGap;
+ann('2026-06-25','a','#3182F6',['6/18~25 PLTR 436주 매도','$112~131, 연중 저점'],46);
+ann('2026-08-18','a','#3182F6',['8/18 PLTR 393주 매도','$'+AUG_SELL],44,'start');
+ann(MG.d,'n','#E8590C',[sd(MG.d)+' 격차 최대','무거래 '+fmt(MG.n)+', 차이 '+fmt(MG.n-MG.a)],-34);
+const vl=el('line',{y1:T,y2:H-B,stroke:'#B0B8C1','stroke-dasharray':'3 3',visibility:'hidden'});
+const da=el('circle',{r:4.5,fill:'#3182F6',stroke:'#fff','stroke-width':2,visibility:'hidden'});
+const dn=el('circle',{r:4.5,fill:'#E8590C',stroke:'#fff','stroke-width':2,visibility:'hidden'});
+const ov=el('rect',{x:L,y:T,width:W-L-R,height:H-T-B,fill:'transparent'});
+const tip=$('tip');
+const move=ev=>{const r=svg.getBoundingClientRect(),cx=(ev.touches?ev.touches[0].clientX:ev.clientX)-r.left,sx=cx/r.width*W;
+ let i=Math.round((sx-L)/(W-L-R)*(DATA.length-1));i=Math.max(0,Math.min(DATA.length-1,i));const p=DATA[i],x=X(i);
+ vl.setAttribute('x1',x);vl.setAttribute('x2',x);da.setAttribute('cx',x);da.setAttribute('cy',Y(p.a));dn.setAttribute('cx',x);dn.setAttribute('cy',Y(p.n));
+ [vl,da,dn].forEach(e=>e.setAttribute('visibility','visible'));
+ tip.innerHTML='<b>'+p.d+'</b><div><span><i style="background:#E8590C"></i>거래 안 했다면</span><span>'+fmt(p.n)+'</span></div><div><span><i style="background:#3182F6"></i>실제</span><span>'+fmt(p.a)+'</span></div><div><span>차이</span><span>'+man(p.a-p.n)+'</span></div>';
+ tip.style.display='block';const px=x/W*r.width;const left=px+14+tip.offsetWidth>r.width?px-14-tip.offsetWidth:px+14;tip.style.left=(left+svg.offsetLeft)+'px';tip.style.top='24px'};
+const hide=()=>{[vl,da,dn].forEach(e=>e.setAttribute('visibility','hidden'));tip.style.display='none'};
+ov.addEventListener('mousemove',move);ov.addEventListener('touchmove',move,{passive:true});ov.addEventListener('mouseleave',hide);ov.addEventListener('touchend',hide);
+
+// ── 월말 표
+const byM={};DATA.forEach(p=>{byM[p.d.slice(0,7)]=p});
+const lastM=last.d.slice(0,7);
+$('mt').querySelector('tbody').innerHTML=Object.keys(byM).map(m=>{const p=byM[m];const lab=m<D.year+''?'연초 (12/31)':+m.slice(5)+'월'+(m===lastM?' ('+sd(p.d)+')':'');return '<tr><td>'+lab+'</td><td class="n">'+fmt(p.a)+'</td><td class="n">'+fmt(p.n)+'</td><td class="n">'+(p.a===p.n?'0':man(p.a-p.n))+'</td></tr>'}).join('');
+
+// ── 손익 분해: PLTR은 보유분/매매분으로 나누고, 나머지는 종목별
+const BS=D.bySymbol, P=BS.find(b=>b.symbol==='PLTR');
+const tag=b=>[b.leveraged?'레버리지':'',b.held?'보유 중 (미실현 포함)':'정리'].filter(Boolean).join(' · ');
+let rows=[];
+if(P){rows.push(['PLTR 그냥 보유','연초 보유분, $'+PLTR_START+' → $'+(pltr?pltr.price:'-'),P.noTradePnl]);rows.push(['PLTR 매도 타이밍','6월 $112~131, 8월 $'+AUG_SELL+' 매도분의 기회손익',P.pnl-P.noTradePnl])}
+const MINOR=5e5;let etc=0;
+BS.filter(b=>b.symbol!=='PLTR').forEach(b=>{if(Math.abs(b.pnl)>=MINOR)rows.push([b.name===b.symbol?b.symbol:b.name+' ('+b.symbol+')',tag(b),b.pnl]);else etc+=b.pnl});
+const listed=rows.reduce((s,r)=>s+r[2],0);
+rows.sort((a,b)=>a[2]-b[2]);
+rows.push(['기타 소액 종목·수수료','',YS.actualPnl-listed]);
+const mx=Math.max(...rows.map(r=>Math.abs(r[2])));
+$('bdh').textContent=sw(YS.actualPnl)+'은 어디서 났나';
+$('bd').querySelector('tbody').innerHTML=rows.map(([a,d,v])=>'<tr><td>'+a+(d?'<span class="d">'+d+'</span>':'')+'</td><td class="n">'+sw(v)+'</td><td class="b"><div class="bar'+(v>0?' g':'')+'" style="width:'+Math.abs(v)/mx*100+'%"></div></td></tr>').join('')+'<tr class="sum"><td>합계</td><td class="n">'+sw(YS.actualPnl)+'</td><td class="b"></td></tr>';
+const nt=BS.filter(b=>b.noTradePnl).sort((a,b)=>Math.abs(b.noTradePnl)-Math.abs(a.noTradePnl)).slice(0,3).map(b=>b.symbol+' '+sw(b.noTradePnl)).join(', ');
+$('bdnote').textContent='이 중 거래를 안 했어도 났을 손익은 '+sw(YS.noTradePnl)+'입니다('+nt+' 등).';
+
+// ── 핵심
+const lev=BS.filter(b=>b.leveraged).reduce((s,b)=>s+b.pnl,0);
+const cur=BS.find(b=>b.symbol==='115180');
+const soxl=D.holdings.find(h=>h.symbol==='SOXL');
+const augDiff=pltr?pltr.price/AUG_SELL-1:0;
+$('pts').innerHTML=[
+ '<b>가장 비싼 실수는 6월 PLTR 매도입니다.</b> 6월 18~25일에 436주를 $112~131에 팔았고, 마지막 86주를 판 6월 25일 종가 $107.27이 올해 최저 종가였습니다. 그 직후까지는 실제 계좌가 무거래보다 조금 앞섰지만, 7월 레버리지 손실과 8월 PLTR 반등이 겹치며 격차가 벌어졌습니다.',
+ '<b>격차가 가장 컸던 날은 '+md(MG.d)+'입니다.</b> 무거래였다면 '+fmt(MG.n)+', 실제는 '+fmt(MG.a)+'으로 '+fmt(MG.n-MG.a)+' 차이였습니다. 지금 격차는 '+fmt(Math.abs(YS.gap))+'입니다.',
+ '<b>레버리지·인버스 상품은 합쳐서 '+sw(lev)+'입니다.</b> PLTU, KORU, SPCH, SOXL, RAM, 삼성·하이닉스 레버리지가 전부 손실이고, 이익은 TSLL 정도입니다.'+(cur?' 여기에 큐리언트 물타기 손절 '+sw(cur.pnl)+'이 따로 있습니다.':''),
+ '<b>손절선은 지켜지지 않았습니다.</b> SOXL은 -30%에서 자르기로 했지만 '+(soxl?'지금 '+pct(soxl.pnlRate)+'이고':'-80% 아래까지 갔고')+', SPCH는 $12.0 손절선 아래 $9.25에 정리했습니다.',
+ '<b>잘한 매매도 있습니다.</b> 3월 삼성전자·SK하이닉스 단타로 약 +270만원을 냈습니다.'+(pltr?' 8월 18일 PLTR 393주 매도($'+AUG_SELL+')는 현재가 $'+pltr.price+'와 비교하면 '+(Math.abs(augDiff)<0.01?'거의 같은 값입니다.':augDiff>0?pct(augDiff)+' 오른 뒤라 아쉬운 매도가 됐습니다.':pct(augDiff)+' 내린 뒤라 잘 판 매도입니다.'):'')
+].map(t=>'<li>'+t+'</li>').join('');
+
+// ── 현재 계좌와 세금
+const usdAll=S.usStockUsd+S.usdCash, krAll=S.krStock+S.krwCash;
+const losers=D.holdings.filter(h=>h.currency==='USD'&&h.pnl<0);
+const lossUsd=losers.reduce((s,h)=>s+h.pnl,0);
+$('now').innerHTML=[
+ '<b>현재 토스 계좌 잔고는 '+fmt(S.total)+'원</b>입니다(미국 주식 '+usd(S.usStockUsd)+', 달러 현금 '+usd(S.usdCash)+', 국내 주식·원화 '+won(krAll)+'). 위 그래프의 '+fmt(YS.actual)+'과의 차이 약 '+won(YS.actual-S.total)+'은 연중 계좌 밖으로 나간 순액으로 추정됩니다. 주문 내역에는 입출금이 없어 확인하지 못했습니다.',
+ '<b>환율은 별도입니다.</b> 6월 '+FX_JUNE.toLocaleString('ko-KR')+'원이던 달러가 지금 '+D.fx.toLocaleString('ko-KR')+'원이라, 남은 달러 자산 기준 약 '+sw(usdAll*(D.fx-FX_JUNE))+'의 원화 평가 변화가 따로 있습니다. 위 숫자에는 넣지 않았습니다.',
+ '<b>양도세는 반대로 나옵니다.</b> 평단 $30~35인 PLTR을 판 이익 때문에 토스 해외 실현손익은 약 +$70,600입니다(11월 27일 추정, 이후 매매 미반영). 타 증권사 손실 -4,400만원(6월 기록)을 빼도 세금이 약 1,200만원으로 추정됩니다.',
+ losers.length?'<b>연내 손실 확정으로 약 '+won(-lossUsd*D.fx*0.22)+'을 줄일 수 있습니다.</b> '+losers.map(h=>h.symbol).join(', ')+'의 미실현 손실 '+(lossUsd<0?'-':'')+usd(Math.abs(lossUsd))+'이 대상입니다(세율 22%). 국내 ETF 손실은 상계되지 않습니다.':'<b>손실 확정 대상인 미국 종목이 없습니다.</b>'
+].map(t=>'<li>'+t+'</li>').join('');
+
+$('foot').textContent='데이터: toss CLI 주문 내역(2025-01 ~ '+D.asOf.slice(0,7)+')과 일봉 종가. '+D.generatedAt.replace('T',' ').slice(0,16)+' 갱신, 매시 5분 자동 갱신. 미국 주문은 한국시간 07시 이전 체결분을 전날 세션으로 처리했고, KORU 20:1 분할(7월 15일)을 반영했습니다. 무거래 가정의 연초 보유: PLTR 1,414.28주, PLTU 97주, CWVX 10주, METU 1주, 국내 ETF 2주.';
+</script>
+</body>
+</html>

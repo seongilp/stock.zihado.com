@@ -6,6 +6,7 @@ export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/bin:/bin:$PATH"
 echo "== $(date '+%Y-%m-%d %H:%M:%S') 갱신 시작"
 
 python3 scripts/build_data.py
+python3 scripts/build_review.py
 if git diff --quiet -- data/dashboard.json; then
   echo "데이터 변경 없음: 배포 생략"
   exit 0
