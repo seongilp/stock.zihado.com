@@ -1,27 +1,27 @@
 {
- "generatedAt": "2026-12-05T10:05+09:00",
+ "generatedAt": "2026-12-05T11:05+09:00",
  "asOf": "2026-12-04",
  "year": 2026,
  "fx": 1320.3,
  "summary": {
-  "total": 193122329,
-  "usStockUsd": 119246.464768,
+  "total": 193208450,
+  "usStockUsd": 119311.692999,
   "usdCash": 24520.61,
   "krStock": 16490.0,
   "krwCash": 3290170.0,
-  "pnlUsd": 67945.785904,
+  "pnlUsd": 68011.014135,
   "pnlKrw": -6455.0,
-  "returnRate": 1.1845,
-  "dayUsd": -3188.0705,
+  "returnRate": 1.1857,
+  "dayUsd": -3122.8421,
   "dayKrw": -640.0
  },
  "yearStats": {
   "start": 341686911,
-  "actual": 247332066,
-  "noTrade": 338102979,
-  "actualPnl": -94354845,
-  "noTradePnl": -3583932,
-  "gap": -90770913,
+  "actual": 247414226,
+  "noTrade": 338287225,
+  "actualPnl": -94272685,
+  "noTradePnl": -3399686,
+  "gap": -90872999,
   "maxGap": {
    "d": "2026-10-13",
    "a": 278163140,
@@ -35,13 +35,13 @@
    "currency": "USD",
    "qty": 587.280946,
    "avg": 35.488049,
-   "price": 177.82,
-   "value": 104430.297817,
-   "valueKrw": 137879322,
-   "weight": 0.7139481128513918,
-   "pnl": 83588.842701,
-   "pnlRate": 4.0107,
-   "dayRate": -0.021730758314866268,
+   "price": 177.92,
+   "value": 104489.025912,
+   "valueKrw": 137956861,
+   "weight": 0.7140311987484222,
+   "pnl": 83647.570796,
+   "pnlRate": 4.0135,
+   "dayRate": -0.021180612476446044,
    "leveraged": false
   },
   {
@@ -53,7 +53,7 @@
    "price": 39.66,
    "value": 7932.0,
    "valueKrw": 10472620,
-   "weight": 0.05422790655122852,
+   "weight": 0.05420373497636407,
    "pnl": -3552.0,
    "pnlRate": -0.3092,
    "dayRate": -0.05164992826398852,
@@ -65,13 +65,13 @@
    "currency": "USD",
    "qty": 500.0,
    "avg": 18.26,
-   "price": 7.5,
-   "value": 3750.0,
-   "valueKrw": 4951125,
-   "weight": 0.025637247802207132,
-   "pnl": -5380.0,
-   "pnlRate": -0.5892,
-   "dayRate": -0.0625,
+   "price": 7.51,
+   "value": 3755.0,
+   "valueKrw": 4957726,
+   "weight": 0.02565998800255258,
+   "pnl": -5375.0,
+   "pnlRate": -0.5887,
+   "dayRate": -0.06125,
    "leveraged": false
   },
   {
@@ -80,13 +80,13 @@
    "currency": "USD",
    "qty": 10.0,
    "avg": 92.69,
-   "price": 126.05,
-   "value": 1260.5,
-   "valueKrw": 1664238,
-   "weight": 0.008617533561248556,
-   "pnl": 333.6,
-   "pnlRate": 0.3599,
-   "dayRate": 0.04139127561136814,
+   "price": 126.0,
+   "value": 1260.0,
+   "valueKrw": 1663578,
+   "weight": 0.008610275601389149,
+   "pnl": 333.1,
+   "pnlRate": 0.3593,
+   "dayRate": 0.040978189028420355,
    "leveraged": false
   },
   {
@@ -98,7 +98,7 @@
    "price": 38.2,
    "value": 764.0,
    "valueKrw": 1008709,
-   "weight": 0.005223161952236333,
+   "weight": 0.005220833777350246,
    "pnl": -4608.8,
    "pnlRate": -0.8578,
    "dayRate": -0.19781604367912642,
@@ -113,7 +113,7 @@
    "price": 57.93,
    "value": 579.3,
    "valueKrw": 764850,
-   "weight": 0.003960442040484957,
+   "weight": 0.00395867671101963,
    "pnl": 8.2,
    "pnlRate": 0.0143,
    "dayRate": 0.021152829190904283,
@@ -125,13 +125,13 @@
    "currency": "USD",
    "qty": 100.0,
    "avg": 29.7409,
-   "price": 5.3,
-   "value": 530.0,
-   "valueKrw": 699759,
-   "weight": 0.003623397689378608,
-   "pnl": -2444.09,
-   "pnlRate": -0.8217,
-   "dayRate": -0.1016949152542373,
+   "price": 5.32,
+   "value": 532.0,
+   "valueKrw": 702400,
+   "weight": 0.003635449698364307,
+   "pnl": -2442.09,
+   "pnlRate": -0.8211,
+   "dayRate": -0.09830508474576272,
    "leveraged": true
   },
   {
@@ -143,7 +143,7 @@
    "price": 16490.0,
    "value": 16490.0,
    "valueKrw": 16490,
-   "weight": 8.5386294278249e-05,
+   "weight": 8.534823414766669e-05,
    "pnl": -6455.0,
    "pnlRate": -0.2813,
    "dayRate": -0.037361354349095155,
@@ -1370,8 +1370,8 @@
   },
   {
    "d": "2026-12-04",
-   "a": 247332066,
-   "n": 338102979
+   "a": 247414226,
+   "n": 338287225
   }
  ],
  "monthly": [
@@ -1437,16 +1437,16 @@
   },
   {
    "m": "2026-12",
-   "a": 247332066,
-   "n": 338102979
+   "a": 247414226,
+   "n": 338287225
   }
  ],
  "bySymbol": [
   {
    "symbol": "PLTR",
    "name": "팔란티어",
-   "pnl": -32744946,
-   "noTradePnl": 130709,
+   "pnl": -32667407,
+   "noTradePnl": 317437,
    "held": true,
    "leveraged": false
   },
@@ -1462,7 +1462,7 @@
    "symbol": "PLTU",
    "name": "PLTU",
    "pnl": -9335155,
-   "noTradePnl": -3446339,
+   "noTradePnl": -3448901,
    "held": false,
    "leveraged": true
   },
@@ -1477,7 +1477,7 @@
   {
    "symbol": "USAR",
    "name": "USA 레어 어스",
-   "pnl": -7111968,
+   "pnl": -7108667,
    "noTradePnl": 0,
    "held": true,
    "leveraged": false
@@ -1525,7 +1525,7 @@
   {
    "symbol": "RAM",
    "name": "RAM",
-   "pnl": -3230193,
+   "pnl": -3228213,
    "noTradePnl": 0,
    "held": true,
    "leveraged": true
@@ -1566,7 +1566,7 @@
    "symbol": "METU",
    "name": "METU",
    "pnl": -15764,
-   "noTradePnl": -13824,
+   "noTradePnl": -13876,
    "held": false,
    "leveraged": true
   },
@@ -1630,14 +1630,14 @@
    "symbol": "CWVX",
    "name": "CWVX",
    "pnl": 152099,
-   "noTradePnl": -245708,
+   "noTradePnl": -245576,
    "held": false,
    "leveraged": true
   },
   {
    "symbol": "ANT",
    "name": "앤트로픽",
-   "pnl": 439237,
+   "pnl": 438577,
    "noTradePnl": 0,
    "held": true,
    "leveraged": false
