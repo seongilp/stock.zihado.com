@@ -1,27 +1,27 @@
 {
- "generatedAt": "2026-12-12T10:05+09:00",
+ "generatedAt": "2026-12-12T11:05+09:00",
  "asOf": "2026-12-11",
  "year": 2026,
  "fx": 1329.0,
  "summary": {
-  "total": 181316436,
-  "usStockUsd": 119773.36211,
+  "total": 181261801,
+  "usStockUsd": 119732.25258,
   "usdCash": 16646.39,
   "krStock": 14585.0,
   "krwCash": 0.0,
-  "pnlUsd": 73250.187246,
+  "pnlUsd": 73209.077716,
   "pnlKrw": -8360.0,
-  "returnRate": 1.4228,
-  "dayUsd": -606.1122,
+  "returnRate": 1.422,
+  "dayUsd": -647.2216,
   "dayKrw": -330.0
  },
  "yearStats": {
   "start": 343938233,
-  "actual": 248546291,
-  "noTrade": 344545703,
-  "actualPnl": -95391942,
-  "noTradePnl": 607470,
-  "gap": -95999412,
+  "actual": 248492321,
+  "noTrade": 344409441,
+  "actualPnl": -95445912,
+  "noTradePnl": 471208,
+  "gap": -95917120,
   "maxGap": {
    "d": "2026-10-13",
    "a": 280040655,
@@ -35,13 +35,13 @@
    "currency": "USD",
    "qty": 587.280946,
    "avg": 35.488049,
-   "price": 179.9,
-   "value": 105651.842185,
-   "valueKrw": 140411298,
-   "weight": 0.7743991758645635,
-   "pnl": 84810.387069,
-   "pnlRate": 4.0693,
-   "dayRate": -0.0053629677125110855,
+   "price": 179.83,
+   "value": 105610.732519,
+   "valueKrw": 140356664,
+   "weight": 0.7743311759680025,
+   "pnl": 84769.277403,
+   "pnlRate": 4.0673,
+   "dayRate": -0.00574998539317198,
    "leveraged": false
   },
   {
@@ -53,7 +53,7 @@
    "price": 35.23,
    "value": 7046.0,
    "valueKrw": 9364134,
-   "weight": 0.05164525748247099,
+   "weight": 0.051660824006584644,
    "pnl": -4438.0,
    "pnlRate": -0.3864,
    "dayRate": -0.029209148525764672,
@@ -68,7 +68,7 @@
    "price": 53.72,
    "value": 3491.8,
    "valueKrw": 4640602,
-   "weight": 0.02559394125422824,
+   "weight": 0.025601655587027004,
    "pnl": -285.822,
    "pnlRate": -0.0756,
    "dayRate": -0.0038939365844613385,
@@ -83,7 +83,7 @@
    "price": 121.64,
    "value": 2432.8,
    "valueKrw": 3233191,
-   "weight": 0.01783176020484749,
+   "weight": 0.017837134919559912,
    "pnl": 359.926,
    "pnlRate": 0.1736,
    "dayRate": 0.04681583476764199,
@@ -98,7 +98,7 @@
    "price": 33.73,
    "value": 674.6,
    "valueKrw": 896543,
-   "weight": 0.004944633933817049,
+   "weight": 0.004946124308095657,
    "pnl": -4698.2,
    "pnlRate": -0.8744,
    "dayRate": 0.10373036649214659,
@@ -113,7 +113,7 @@
    "price": 4.76,
    "value": 476.0,
    "valueKrw": 632604,
-   "weight": 0.0034889501222901205,
+   "weight": 0.0034900017353298738,
    "pnl": -2498.09,
    "pnlRate": -0.8399,
    "dayRate": 0.037037037037037035,
@@ -128,7 +128,7 @@
    "price": 14585.0,
    "value": 14585.0,
    "valueKrw": 14585,
-   "weight": 8.04394811502953e-05,
+   "weight": 8.046372661220323e-05,
    "pnl": -8360.0,
    "pnlRate": -0.3643,
    "dayRate": -0.02212537713711029,
@@ -1380,8 +1380,8 @@
   },
   {
    "d": "2026-12-11",
-   "a": 248546291,
-   "n": 344545703
+   "a": 248492321,
+   "n": 344409441
   }
  ],
  "monthly": [
@@ -1447,16 +1447,16 @@
   },
   {
    "m": "2026-12",
-   "a": 248546291,
-   "n": 344545703
+   "a": 248492321,
+   "n": 344409441
   }
  ],
  "bySymbol": [
   {
    "symbol": "PLTR",
    "name": "팔란티어",
-   "pnl": -31337283,
-   "noTradePnl": 4041096,
+   "pnl": -31391918,
+   "noTradePnl": 3909525,
    "held": true,
    "leveraged": false
   },
@@ -1472,7 +1472,7 @@
    "symbol": "PLTU",
    "name": "PLTU",
    "pnl": -9396668,
-   "noTradePnl": -3369786,
+   "noTradePnl": -3374942,
    "held": false,
    "leveraged": true
   },
@@ -1535,7 +1535,7 @@
   {
    "symbol": "RAM",
    "name": "RAM",
-   "pnl": -3323909,
+   "pnl": -3323244,
    "noTradePnl": 0,
    "held": true,
    "leveraged": true
@@ -1592,7 +1592,7 @@
    "symbol": "METU",
    "name": "METU",
    "pnl": -15868,
-   "noTradePnl": -8173,
+   "noTradePnl": -8240,
    "held": false,
    "leveraged": true
   },
@@ -1648,7 +1648,7 @@
    "symbol": "CWVX",
    "name": "CWVX",
    "pnl": 153101,
-   "noTradePnl": -44522,
+   "noTradePnl": -43990,
    "held": false,
    "leveraged": true
   },
