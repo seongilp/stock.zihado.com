@@ -1,27 +1,27 @@
 {
- "generatedAt": "2026-12-24T21:05+09:00",
+ "generatedAt": "2026-12-24T22:05+09:00",
  "asOf": "2026-12-24",
  "year": 2026,
  "fx": 1338.32,
  "summary": {
-  "total": 208478233,
-  "usStockUsd": 127881.917072,
-  "usdCash": 27881.49,
+  "total": 208590415,
+  "usStockUsd": 140134.970078,
+  "usdCash": 15712.26,
   "krStock": 16950.0,
   "krwCash": 0.0,
-  "pnlUsd": 94833.438208,
+  "pnlUsd": 94929.411214,
   "pnlKrw": -5995.0,
-  "returnRate": 2.6601,
-  "dayUsd": -89.6361,
+  "returnRate": 1.9755,
+  "dayUsd": 80.4369,
   "dayKrw": 395.0
  },
  "yearStats": {
   "start": 346349994,
-  "actual": 276233768,
-  "noTrade": 401681393,
-  "actualPnl": -70116226,
-  "noTradePnl": 55331399,
-  "gap": -125447625,
+  "actual": 276345065,
+  "noTrade": 401968533,
+  "actualPnl": -70004929,
+  "noTradePnl": 55618539,
+  "gap": -125623468,
   "maxGap": {
    "d": "2026-12-23",
    "a": 276354541,
@@ -35,13 +35,28 @@
    "currency": "USD",
    "qty": 587.280946,
    "avg": 35.488049,
-   "price": 207.66,
-   "value": 121954.761246,
-   "valueKrw": 163214496,
-   "weight": 0.7828850703461989,
-   "pnl": 101113.30613,
-   "pnlRate": 4.8515,
-   "dayRate": -0.000817975732681492,
+   "price": 207.81,
+   "value": 122042.853388,
+   "valueKrw": 163332392,
+   "weight": 0.7830292277769524,
+   "pnl": 101201.398272,
+   "pnlRate": 4.8557,
+   "dayRate": -9.623234271700641e-05,
+   "leveraged": false
+  },
+  {
+   "symbol": "SPCX",
+   "name": "스페이스X",
+   "currency": "USD",
+   "qty": 78.0,
+   "avg": 155.86,
+   "price": 156.12,
+   "value": 12177.36,
+   "valueKrw": 16297204,
+   "weight": 0.0781301693008393,
+   "pnl": 20.28,
+   "pnlRate": 0.0016,
+   "dayRate": 0.007810987024724032,
    "leveraged": false
   },
   {
@@ -50,13 +65,13 @@
    "currency": "USD",
    "qty": 20.0,
    "avg": 192.99,
-   "price": 232.8,
-   "value": 4656.0,
-   "valueKrw": 6231218,
-   "weight": 0.029889057633257908,
-   "pnl": 796.2,
-   "pnlRate": 0.2062,
-   "dayRate": 0.0041841004184100415,
+   "price": 232.4,
+   "value": 4648.0,
+   "valueKrw": 6220511,
+   "weight": 0.02982165485050134,
+   "pnl": 788.2,
+   "pnlRate": 0.2042,
+   "dayRate": 0.002458698184014148,
    "leveraged": false
   },
   {
@@ -65,13 +80,13 @@
    "currency": "USD",
    "qty": 20.0,
    "avg": 268.64,
-   "price": 39.94,
-   "value": 798.8,
-   "valueKrw": 1069050,
-   "weight": 0.005127873547561515,
-   "pnl": -4574.0,
-   "pnlRate": -0.8513,
-   "dayRate": -0.002746566791510612,
+   "price": 39.77,
+   "value": 795.4,
+   "valueKrw": 1064500,
+   "weight": 0.005103301262497583,
+   "pnl": -4577.4,
+   "pnlRate": -0.8519,
+   "dayRate": -0.006991260923845193,
    "leveraged": true
   },
   {
@@ -80,13 +95,13 @@
    "currency": "USD",
    "qty": 100.0,
    "avg": 29.7409,
-   "price": 4.72,
-   "value": 472.0,
-   "valueKrw": 631687,
-   "weight": 0.0030299903786292375,
-   "pnl": -2502.09,
-   "pnlRate": -0.8412,
-   "dayRate": -0.014613778705636743,
+   "price": 4.71,
+   "value": 471.0,
+   "valueKrw": 630349,
+   "weight": 0.003021944800900631,
+   "pnl": -2503.09,
+   "pnlRate": -0.8416,
+   "dayRate": -0.016701461377870562,
    "leveraged": true
   },
   {
@@ -98,7 +113,7 @@
    "price": 16950.0,
    "value": 16950.0,
    "valueKrw": 16950,
-   "weight": 8.130345197166873e-05,
+   "weight": 8.125972616437722e-05,
    "pnl": -5995.0,
    "pnlRate": -0.2612,
    "dayRate": 0.023859861069163393,
@@ -118,13 +133,13 @@
   },
   {
    "label": "베팅 한 종목 3% 이하",
-   "value": "아리스타 네트웍스 3.0%",
-   "ok": true
+   "value": "스페이스X 7.8%",
+   "ok": false
   },
   {
    "label": "베팅 합계 10% 이하",
-   "value": "3.8%",
-   "ok": true
+   "value": "11.6%",
+   "ok": false
   }
  ],
  "series": [
@@ -1395,8 +1410,8 @@
   },
   {
    "d": "2026-12-24",
-   "a": 276233768,
-   "n": 401681393
+   "a": 276345065,
+   "n": 401968533
   }
  ],
  "monthly": [
@@ -1462,8 +1477,8 @@
   },
   {
    "m": "2026-12",
-   "a": 276233768,
-   "n": 401681393
+   "a": 276345065,
+   "n": 401968533
   }
  ],
  "bySymbol": [
@@ -1478,8 +1493,8 @@
   {
    "symbol": "PLTR",
    "name": "팔란티어",
-   "pnl": -9738522,
-   "noTradePnl": 56612466,
+   "pnl": -9620627,
+   "noTradePnl": 56896380,
    "held": true,
    "leveraged": false
   },
@@ -1510,7 +1525,7 @@
   {
    "symbol": "SOXL",
    "name": "SOXL",
-   "pnl": -6129198,
+   "pnl": -6133213,
    "noTradePnl": 0,
    "held": true,
    "leveraged": true
@@ -1526,9 +1541,9 @@
   {
    "symbol": "SPCX",
    "name": "스페이스X",
-   "pnl": -4735257,
+   "pnl": -4726464,
    "noTradePnl": 0,
-   "held": false,
+   "held": true,
    "leveraged": false
   },
   {
@@ -1550,7 +1565,7 @@
   {
    "symbol": "RAM",
    "name": "RAM",
-   "pnl": -3352572,
+   "pnl": -3353241,
    "noTradePnl": 0,
    "held": true,
    "leveraged": true
@@ -1599,7 +1614,7 @@
    "symbol": "METU",
    "name": "METU",
    "pnl": -15980,
-   "noTradePnl": -4082,
+   "noTradePnl": -4068,
    "held": false,
    "leveraged": true
   },
@@ -1655,7 +1670,7 @@
    "symbol": "CWVX",
    "name": "CWVX",
    "pnl": 154174,
-   "noTradePnl": 151364,
+   "noTradePnl": 154576,
    "held": false,
    "leveraged": true
   },
@@ -1678,7 +1693,7 @@
   {
    "symbol": "ANET",
    "name": "아리스타 네트웍스",
-   "pnl": 1060418,
+   "pnl": 1049711,
    "noTradePnl": 0,
    "held": true,
    "leveraged": false
@@ -1709,6 +1724,16 @@
   }
  ],
  "trades": [
+  {
+   "d": "2026-12-24",
+   "symbol": "SPCX",
+   "name": "스페이스X",
+   "side": "BUY",
+   "qty": 78.0,
+   "price": 155.85999999999999,
+   "amount": 12157.08,
+   "currency": "USD"
+  },
   {
    "d": "2026-12-23",
    "symbol": "ANT",
